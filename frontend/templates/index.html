@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kisan Mitra</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+    <style>
+        body {
+            background-image: url("{{ url_for('static', filename='bg.svg') }}");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+        header {
+            text-align: center;
+            padding: 15px;
+        }
+        h1 {
+            font-family: "Cursive", sans-serif;
+            color: green;
+        }
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        .icons {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+        .icon-btn {
+            font-size: 32px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            transition: transform 0.2s;
+        }
+        .icon-btn:hover {
+            transform: scale(1.2);
+        }
+        .hidden-input {
+            display: none;
+        }
+        #textBox {
+            width: 90%;
+            padding: 8px;
+            margin: 10px auto;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            display: none;
+        }
+        #sendTextBtn {
+            margin-bottom: 10px;
+        }
+        .response {
+            margin-top: 15px;
+            padding: 12px;
+            background: #f4f4f4;
+            border-radius: 6px;
+            text-align: left;
+            min-height: 80px;
+        }
+        #audioBox {
+            margin-top: 10px;
+            text-align: center;
+        }
+        /* Camera modal */
+        #cameraModal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.75);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        #cameraModal video {
+            max-width: 90vw;
+            max-height: 60vh;
+            border-radius: 10px;
+            background: black;
+        }
+        #cameraModal button {
+            margin: 10px 5px 0 5px;
+            padding: 8px 16px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            border: none;
+            background-color: #28a745;
+            color: white;
+        }
+        #cameraModal button#closeCameraBtn {
+            background-color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+<header>
+    {% if session['user'] %}
+        <p>Welcome, {{ session['user'] }}</p>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    {% endif %}
+    <h1>🌱 KISAN MITRA</h1>
+</header>
+
+<div class="container">
+    <h2>Ask Your Query</h2>
+
+    <!-- Icons -->
+    <div class="icons">
+        <button class="icon-btn" id="cameraBtn" title="Capture from Camera">📷</button>
+        <button class="icon-btn" id="galleryBtn" title="Upload from Gallery">🖼️</button>
+        <button class="icon-btn" id="micBtn" title="Speak Query">🎤</button>
+        <button class="icon-btn" id="textBtn" title="Type Query">💬</button>
+    </div>
+
+    <!-- Hidden Inputs -->
+    <input type="file" id="galleryInput" class="hidden-input" accept="image/*" />
+    <input type="file" id="voiceInput" class="hidden-input" accept="audio/*" />
+
+    <!-- Text Query Box -->
+    <textarea id="textBox" placeholder="Type your query..."></textarea>
+    <button id="sendTextBtn" style="display:none;">Send</button>
+
+    <!-- Location -->
+    <input type="hidden" id="location" name="location" />
+
+    <!-- Response Area -->
+    <div class="response" id="responseBox">
+        Waiting for input...
+    </div>
+
+    <!-- Audio Playback Box -->
+    <div id="audioBox"></div>
+</div>
+
+<!-- Camera Modal -->
+<div id="cameraModal">
+    <video id="video" autoplay playsinline></video>
+    <div>
+        <button id="captureBtn">Capture</button>
+        <button id="closeCameraBtn">Close</button>
+    </div>
+    <canvas id="canvas" style="display:none;"></canvas>
+</div>
+
+</body>
+</html>

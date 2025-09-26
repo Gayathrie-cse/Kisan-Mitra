@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kisan Mitra Splash</title>
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-image: url('/static/bg.svg'); /* your background */
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .splash-text {
+      font-family: 'Brush Script MT', 'Lucida Handwriting', 'Segoe Script', 'Edwardian Script ITC', 'Vladimir Script', 'Kunstler Script', cursive;
+      font-size: 80px;
+      color: #2e8b57; /* green */
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      animation: typing 2s steps(11, end) forwards, blink 0.5s step-end infinite alternate;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 11ch; } /* 12 characters for "Kishan Mitra" */
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    .fade-out {
+      opacity: 1;
+      transition: opacity 1s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="splash-text fade-out" id="splash-text">Kisan Mitra</div>
+
+  <script>
+    // Wait for typing animation duration + small buffer, then fade out
+    setTimeout(function(){
+      const splash = document.getElementById('splash-text');
+      splash.style.opacity = 0; // fade out
+      setTimeout(function(){
+        window.location.href = "{{ url_for('login') }}"; // redirect to login
+      }, 1000); // matches fade transition
+    }, 3500); // 3s typing + 0.5s buffer
+  </script>
+</body>
+</html>
